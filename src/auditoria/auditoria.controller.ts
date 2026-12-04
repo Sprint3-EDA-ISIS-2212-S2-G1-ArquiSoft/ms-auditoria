@@ -1,21 +1,32 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { AuditoriaSqsConsumer } from './auditoria-sqs.consumer';
 import { AuditoriaService } from './auditoria.service';
 import { CrearEventoDto } from './dtos/crear-evento.dto';
 import { ListarEventosQueryDto } from './dtos/listar-eventos.query.dto';
 import { Evento } from './entities/evento.entity';
 
 /**
- * No hay @Put, @Patch ni @Delete: el registro es inmutable y esas rutas no
- * existen, asi que Nest responde 404 por si solo.
+ * No hay @Put, @Patch ni @Delete: el registro es inmutable (append-only).
  */
 @Controller()
 export class AuditoriaController {
-  constructor(private readonly auditoriaService: AuditoriaService) {}
+  constructor(
+    private readonly auditoriaService: AuditoriaService,
+    private readonly sqsConsumer: AuditoriaSqsConsumer,
+  ) {}
 
-  /** Contrato que consume ms-distribucion (Validador socio). 201 por defecto. */
+  /** Contrato HTTP Sprint 2. */
   @Post('eventos')
   registrar(@Body() dto: CrearEventoDto): Promise<{ id: string }> {
     return this.auditoriaService.registrar(dto);
+  }
+
+  @Get('eventos/metricas')
+  async metricas() {
+    return {
+      totalPersistidos: await this.auditoriaService.contarEventos(),
+      consumidorSqs: this.sqsConsumer.obtenerContadores(),
+    };
   }
 
   @Get('eventos')

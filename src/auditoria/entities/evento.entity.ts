@@ -63,4 +63,25 @@ export class Evento {
    */
   @CreateDateColumn()
   registradoEn!: Date;
+
+  /**
+   * Columnas Sprint 3 (EDA · consumidor puro append-only):
+   * - eventId unico garantiza idempotencia ante reentregas at-least-once.
+   * - correlationId permite trazabilidad forense de extremo a extremo.
+   * - detalle almacena el payload tokenizado/cifrado tal como viaja en el bus
+   *   (0 bytes de PII/PAN en claro; Auditoria no tiene acceso a Vault).
+   */
+  @Column({ name: 'event_id', type: 'uuid', nullable: true, unique: true })
+  eventId!: string | null;
+
+  @Column({
+    name: 'correlation_id',
+    type: 'varchar',
+    length: 64,
+    nullable: true,
+  })
+  correlationId!: string | null;
+
+  @Column({ name: 'tipo_evento', type: 'varchar', length: 120, nullable: true })
+  tipoEvento!: string | null;
 }

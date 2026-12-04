@@ -41,6 +41,14 @@ CREATE TABLE IF NOT EXISTS public.eventos_auditoria (
 CREATE INDEX IF NOT EXISTS idx_eventos_auditoria_socio
     ON public.eventos_auditoria ("socioId");
 
+-- Columnas Sprint 3 (EDA · consumidor puro append-only, idempotencia por event_id)
+ALTER TABLE public.eventos_auditoria ADD COLUMN IF NOT EXISTS event_id uuid;
+ALTER TABLE public.eventos_auditoria ADD COLUMN IF NOT EXISTS correlation_id character varying(64);
+ALTER TABLE public.eventos_auditoria ADD COLUMN IF NOT EXISTS tipo_evento character varying(120);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_eventos_auditoria_event_id
+    ON public.eventos_auditoria (event_id)
+    WHERE event_id IS NOT NULL;
+
 --
 -- Datos semilla
 --
