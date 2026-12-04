@@ -28,4 +28,9 @@ export class AuditoriaController {
   getEvento(@Param('id') id: string): Promise<Evento> {
     return this.auditoriaService.getEvento(id);
   }
+
+  @Get('metricas')
+  metricas() {
+    return this.auditoriaService.obtenerMetricas();
+  }
 }

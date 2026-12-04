@@ -51,6 +51,14 @@ export class Evento {
   @Column({ type: 'varchar', nullable: true })
   detalle!: string | null;
 
+  /** Id unico del evento EDA para deduplicacion idempotente (null en eventos REST). */
+  @Index('idx_eventos_auditoria_event_id', { unique: true })
+  @Column({ name: 'event_id', type: 'varchar', nullable: true })
+  eventId!: string | null;
+
+  @Column({ name: 'correlation_id', type: 'varchar', nullable: true })
+  correlationId!: string | null;
+
   /** Momento del intento segun quien lo reporta. */
   @Column({ type: 'timestamp' })
   fecha!: Date;

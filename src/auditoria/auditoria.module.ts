@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuditoriaController } from './auditoria.controller';
 import { AuditoriaService } from './auditoria.service';
+import { ConsentimientoConsumer } from './consentimiento.consumer';
 import { Evento } from './entities/evento.entity';
 
 /**
@@ -10,7 +11,7 @@ import { Evento } from './entities/evento.entity';
 @Module({
   imports: [TypeOrmModule.forFeature([Evento])],
   controllers: [AuditoriaController],
-  providers: [AuditoriaService],
+  providers: [AuditoriaService, ConsentimientoConsumer],
   exports: [AuditoriaService],
 })
 export class AuditoriaModule {}

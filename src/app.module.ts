@@ -21,8 +21,16 @@ import { HealthModule } from './health/health.module';
         password: config.get<string>('DB_PASSWORD', 'auditoria'),
         database: config.get<string>('DB_NAME', 'auditoria'),
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: config.get<string>('DB_SYNCHRONIZE', 'true') === 'true',
         logging: config.get<string>('DB_LOGGING') === 'true',
+        ssl:
+          config.get<string>('DB_SSL') === 'true'
+            ? { rejectUnauthorized: false }
+            : false,
+        extra: {
+          max: Number(config.get<string>('DB_POOL_MAX', '10')),
+          connectionTimeoutMillis: 2000,
+        },
       }),
     }),
     AuditoriaModule,
